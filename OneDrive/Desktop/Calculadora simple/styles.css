@@ -1,0 +1,401 @@
+body {
+    margin: 0px;
+    font-family: 'Press Start 2P', 'Arcade Classic', sans-serif;
+}
+
+header {
+    background-color: rgb(115, 36, 189);
+    display: flex;
+    align-items: center;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    padding: 5px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    z-index: 1000;
+}
+
+header .logo:nth-child(1) {
+    flex: 0 0 20%;
+}
+
+header .navbar-main:nth-child(2) {
+    flex: 0 0 60%;
+}
+
+header .navbar-second:nth-child(3) {
+    flex: 0 0 20%;
+}
+
+header .logo {
+    display: flex;
+    justify-content: center;
+}
+
+header .logo img {
+    width: 150px;
+}
+
+.navbar-main ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.navbar-main ul li a {
+    color: white;
+    font-size: 20px;
+    font-weight: 550;
+    margin: 15px;
+    text-decoration: none;
+    position: relative;
+    transition: 0.3s;
+}
+
+.navbar-main ul li a:hover {
+    color: rgb(219, 0, 0);
+}
+
+.navbar-main ul li a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background-color: aqua;
+    left: 0;
+    bottom: -5px;
+    transition: width 0.3s;
+}
+
+.navbar-main ul li a:hover::after {
+    width: 100%;
+}
+
+.navbar-main ul li #activo {
+    color: red;
+}
+
+.navbar-main ul li #activo::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background-color: aqua;
+    left: 0;
+    bottom: -5px;
+    transition: width 0.3s;
+}
+
+.navbar-second ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.navbar-second ul li a {
+    color: white;
+    margin: 15px;
+    font-size: 21px;
+    transition: 0.3s;
+}
+
+.navbar-second ul li a:hover {
+    color: red;
+    font-size: 22px;
+}
+
+.navbar-second ul li #activo {
+    color: red;
+    font-size: 22px;
+}
+
+section {
+    margin: 50px;
+}
+
+.proximamente {
+    margin-top: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.proximamente img {
+    width: 30%;
+}
+
+.presentacion {
+    background-image: url(./img/163924-retrojuegos-arcade-gamer-mame-dispositivo_electronico-1920x1080.jpg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    margin: 0;
+    margin-top: 69px;
+    height: 650px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.presentacion::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.presentacion .pre {
+    width: 75%;
+    position: relative;
+}
+
+.presentacion .pre h2 {
+    text-align: left;
+    font-weight: 500px;
+    font-size: 40px;
+    color: white;
+}
+
+.presentacion .pre h2::after {
+    content: "";
+    display: block;
+    width: 21%;
+    border-bottom: 3px solid aqua;
+}
+
+.presentacion .pre p {
+    text-align: left;
+    font-size: 25px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.712);
+}
+
+.catalogo-arcades {
+    margin-top: 80px; 
+    margin-bottom: 40px;
+}
+
+.catalogo-arcades h2 {
+    text-align: center;
+    font-size: 1.8rem;
+    margin: 20px;
+}
+
+.contenedor-arcades {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); 
+    gap: 20px; 
+    padding: 20px;
+}
+
+.tarjeta-arcade {
+    position: relative !important;
+    border: 1px solid #332a4d;
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+.tarjeta-arcade img {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 200px !important; 
+    object-fit: contain !important; 
+    margin-bottom: 15px;
+}
+
+.tarjeta-arcade h3 {
+    color: #111111;
+    margin: 10px 0 5px 0;
+}
+
+.tarjeta-arcade p {
+    color: #555555;
+    font-size: 0.85rem;
+    margin: 0;
+}
+
+
+
+.tarjeta-arcade .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(15, 12, 27, 0.85); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 10;
+}
+
+.tarjeta-arcade:hover .overlay {
+    opacity: 1;
+}
+
+.btn-categoria {
+    color: #ffffff;
+    background-color: rgb(219, 0, 0);
+    padding: 10px 18px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.85rem;
+    box-shadow: 0 0 10px rgba(219, 0, 0, 0.5);
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.btn-categoria:hover {
+    background-color: aqua;
+    color: #000000;
+    transform: scale(1.05);
+}
+
+
+
+footer {
+    background-color: #141414;
+    display: inline-block;
+    width: 100%;
+    bottom: 0px;
+    justify-content: space-between;
+    align-items: center;
+}
+
+footer .informacion {
+    padding: 20px;
+    margin: 0 50px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    justify-content: start;
+    align-items: start;
+    padding-top: 50px;
+}
+
+footer .descripcion {
+    display: block;
+    padding: 0 30px;
+}
+
+footer .descripcion .logo {
+    text-align: center;
+}
+
+footer .descripcion .logo img {
+    width: 200px;
+}
+
+footer .descripcion .texto {
+    text-align: center;
+}
+
+footer .descripcion .texto p {
+    color: rgba(255, 255, 255, 0.747);
+    font-size: 15px;
+    padding: 0 50px;
+}
+
+footer .navegacion {
+    display: block;
+}
+
+footer .navegacion h2 {
+    color: white;
+    display: inline-block;
+    border-bottom: 2px solid aqua;
+    margin: 0;
+}
+
+footer .navegacion .filas {
+    display: flex;
+}
+
+footer .navegacion .filas ul {
+    list-style: none;
+    padding: 0;
+}
+
+footer .navegacion .filas ul li {
+    margin: 10px 30px 10px 0px;
+}
+
+footer .navegacion .filas ul li a {
+    text-decoration: none;
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.747);
+    transition: 0.3s;
+}
+
+footer .navegacion .filas ul li a:hover {
+    color: red;
+}
+
+footer .direccion {
+    display: block;
+}
+
+footer .direccion h2 {
+    color: white;
+    display: inline-block;
+    border-bottom: 2px solid aqua;
+    margin: 0;
+}
+
+footer .direccion .filas {
+    display: flex;
+}
+
+footer .direccion .filas ul {
+    list-style: none;
+    padding: 0;
+}
+
+footer .direccion .filas ul li {
+    margin: 10px 30px 20px 0px;
+}
+
+footer .direccion .filas ul li a {
+    text-decoration: none;
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.747);
+    transition: 0.3s;
+}
+
+footer .direccion .filas ul li a:hover {
+    color: red;
+}
+
+footer .direccion .filas ul .redes i {
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.747);
+    transition: 0.3s;
+    font-size: 25px;
+}
+
+footer .direccion .filas ul .redes i:hover {
+    color: red;
+}
+
+footer .derechos-autor {
+    background-color: black;
+    display: flex;
+    justify-content: center;
+    bottom: 0;
+}
+
+footer .derechos-autor p {
+    color: white;
+}
