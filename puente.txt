@@ -1,0 +1,1 @@
+& "C:\Users\AndyNic\AppData\Local\Android\Sdk\platform-tools\adb.exe" reverse tcp:8090 tcp:8090
