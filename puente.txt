@@ -1,1 +1,9 @@
 & "C:\Users\AndyNic\AppData\Local\Android\Sdk\platform-tools\adb.exe" reverse tcp:8090 tcp:8090
+
+1- Haz clic en el menú superior File (en Mac es Android Studio).
+
+2- Selecciona Project Structure (o Settings / Preferences).
+
+3- En el panel izquierdo, busca y haz clic en SDK Location (o Appearance & Behavior > System Settings > Android SDK).
+
+4- La ruta que aparece a la derecha en Android SDK location es la ubicación del SDK.
