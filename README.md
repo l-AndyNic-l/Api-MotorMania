@@ -1,143 +1,90 @@
-# API MotorMania - Servicio de Proveedores
+# MotorMania – API de Proveedores y Productos
 
-API REST desarrollada con **Java 21**, **Spring Boot** y **Spring Data JPA** para administrar proveedores y los productos asociados a ellos dentro del proyecto MotorMania.
+## Información del proyecto
 
-El proyecto está organizado como un servicio independiente llamado `proveedores-service`.
+**Nombre del proyecto:** MotorMania  
+**Servicio:** `proveedores-service`  
+**Integrantes:**
+- Adrián Galo López Ortega
+- Ignacia Antonia Vásquez Erices
 
-## Tecnologías utilizadas
+API REST desarrollada con **Java 21**, **Spring Boot** y **Spring Data JPA**, cuyo propósito es administrar los proveedores y los productos asociados a ellos dentro del ecosistema MotorMania.
 
-- Java 21
-- Spring Boot 4.2.0
-- Spring Web MVC
-- Spring Data JPA / Hibernate
-- MySQL
-- Flyway para la administración de migraciones y datos iniciales
-- Springdoc OpenAPI para la documentación de la API
-- Spring Cloud Netflix Eureka Client (dependencia incluida; el cliente está deshabilitado en la configuración actual)
-- Maven
+Este servicio funciona de manera independiente y expone endpoints HTTP para que otros componentes, como la aplicación móvil Android, puedan consultar y gestionar la información de proveedores y productos.
 
-## Funcionalidades
+## 1. Descripción de las funcionalidades
 
-### Gestión de proveedores
+### 1.1. Gestión de proveedores
 
-La API permite:
+La API permite realizar operaciones CRUD (crear, consultar, actualizar y eliminar) sobre los proveedores:
 
-- Listar todos los proveedores.
-- Obtener un proveedor mediante su ID.
-- Registrar un proveedor.
-- Actualizar los datos de un proveedor.
-- Eliminar un proveedor.
+- Listar todos los proveedores registrados.
+- Consultar un proveedor específico mediante su identificador.
+- Registrar nuevos proveedores.
+- Actualizar la información de un proveedor existente.
+- Eliminar proveedores.
 
-Los datos de un proveedor son:
+Los datos administrados para cada proveedor son:
 
 | Campo | Descripción |
 |---|---|
-| `id` | Identificador autoincremental. |
+| `id` | Identificador autoincremental del proveedor. |
 | `nombreComercial` | Nombre comercial del proveedor. |
-| `correo` | Correo electrónico del proveedor. |
-| `telefono` | Número de contacto. |
+| `correo` | Correo electrónico de contacto. |
+| `telefono` | Número telefónico de contacto. |
 | `estado` | Estado del proveedor. |
 
-### Gestión de productos
+### 1.2. Gestión de productos
 
-La API permite:
+La API también permite administrar los productos asociados a los proveedores:
 
-- Listar todos los productos.
-- Listar los productos asociados a un proveedor.
-- Obtener un producto mediante su ID.
-- Registrar un producto.
-- Actualizar un producto.
-- Eliminar un producto.
+- Listar todos los productos registrados.
+- Consultar un producto mediante su identificador.
+- Listar los productos asociados a un proveedor específico.
+- Registrar nuevos productos.
+- Actualizar la información de productos existentes.
+- Eliminar productos.
 
-Los datos de un producto son:
+Los datos administrados para cada producto son:
 
 | Campo | Descripción |
 |---|---|
-| `id` | Identificador autoincremental. |
+| `id` | Identificador autoincremental del producto. |
 | `img` | URL de la imagen del producto. |
 | `nombre` | Nombre del producto. |
 | `categoria` | Categoría a la que pertenece. |
 | `precio` | Precio del producto. |
 | `idProveedor` | Identificador del proveedor asociado. |
 
-## Requisitos previos
+### 1.3. Persistencia y validación de datos
 
-Antes de ejecutar el proyecto, se necesita:
+- MySQL almacena la información de proveedores y productos.
+- Spring Data JPA e Hibernate gestionan la persistencia y el acceso a los datos.
+- Flyway administra la creación de tablas y la carga de datos iniciales mediante migraciones SQL.
+- Jakarta Validation verifica los datos recibidos en las solicitudes de creación y actualización.
+- Springdoc OpenAPI proporciona documentación interactiva de los endpoints mediante Swagger UI.
 
-- JDK 21.
-- MySQL Server.
-- Un cliente para probar servicios REST, como Postman (opcional).
-- Conexión a Internet la primera vez que se utilice Maven Wrapper, para descargar Maven y las dependencias.
+## 2. Endpoints utilizados
 
-## Configuración de la base de datos
+### 2.1. Microservicio propio: Proveedores y Productos
 
-El servicio utiliza una base de datos MySQL llamada `bd_proveedores`.
-
-La configuración actual se encuentra en:
-
-`src/main/resources/application.properties`
-
-Valores configurados:
-
-```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/bd_proveedores?createDatabaseIfNotExist=true
-spring.datasource.username=root
-spring.datasource.password=
-```
-
-Ajusta `spring.datasource.username` y `spring.datasource.password` según las credenciales de tu instalación de MySQL.
-
-La opción `createDatabaseIfNotExist=true` permite crear la base de datos si todavía no existe, siempre que el usuario de MySQL tenga permisos para hacerlo.
-
-### Migraciones
-
-Flyway administra la estructura y los datos iniciales mediante los scripts ubicados en:
-
-`src/main/resources/db/migration/`
-
-- `V1__create_tables.sql`: creación de las tablas.
-- `V2__data_tables.sql`: inserción de datos iniciales.
-
-Hibernate está configurado con `spring.jpa.hibernate.ddl-auto=validate`, por lo que valida que las entidades coincidan con la estructura existente, sin generar las tablas automáticamente.
-
-## Ejecución del proyecto
-
-1. Clona o descarga este repositorio.
-2. Abre el proyecto `proveedores-service` en tu IDE.
-3. Inicia MySQL y verifica las credenciales configuradas.
-4. Ejecuta la aplicación.
-
-Desde una terminal, ubicada dentro de la carpeta `proveedores-service`, puedes utilizar Maven Wrapper:
-
-**Windows**
-```bash
-mvnw.cmd spring-boot:run
-```
-
-**Linux / macOS**
-```bash
-./mvnw spring-boot:run
-```
-
-El servicio se ejecuta en:
+El proyecto implementa el microservicio `proveedores-service`, disponible localmente en:
 
 `http://localhost:8090`
 
-## Endpoints REST
+La ruta base de los proveedores es `/api/v1/proveedores` y la de los productos es `/api/v1/productos`.
 
-La URL base del servicio es `http://localhost:8090`.
+#### Proveedores
 
-### Proveedores
+| Método HTTP | Endpoint | Descripción |
+|---|---|---|
+| GET | `/api/v1/proveedores` | Obtiene todos los proveedores. |
+| GET | `/api/v1/proveedores/{id}` | Obtiene un proveedor por su ID. |
+| POST | `/api/v1/proveedores` | Registra un nuevo proveedor. |
+| PUT | `/api/v1/proveedores/{id}` | Actualiza un proveedor existente. |
+| DELETE | `/api/v1/proveedores/{id}` | Elimina un proveedor. |
 
-| Método | Endpoint | Descripción | Respuesta habitual |
-|---|---|---|---|
-| GET | `/api/v1/proveedores` | Lista todos los proveedores. | `200 OK` |
-| GET | `/api/v1/proveedores/{id}` | Obtiene un proveedor por ID. | `200 OK` |
-| POST | `/api/v1/proveedores` | Registra un proveedor. | `201 Created` |
-| PUT | `/api/v1/proveedores/{id}` | Actualiza un proveedor. | `200 OK` |
-| DELETE | `/api/v1/proveedores/{id}` | Elimina un proveedor. | `204 No Content` |
-
-Ejemplo de cuerpo JSON para registrar un proveedor:
+Ejemplo de solicitud `POST /api/v1/proveedores`:
 
 ```json
 {
@@ -148,18 +95,18 @@ Ejemplo de cuerpo JSON para registrar un proveedor:
 }
 ```
 
-### Productos
+#### Productos
 
-| Método | Endpoint | Descripción | Respuesta habitual |
-|---|---|---|---|
-| GET | `/api/v1/productos` | Lista todos los productos. | `200 OK` |
-| GET | `/api/v1/productos/{id}` | Obtiene un producto por ID. | `200 OK` |
-| GET | `/api/v1/productos/proveedor/{id}` | Lista los productos de un proveedor. | `200 OK` |
-| POST | `/api/v1/productos` | Registra un producto. | `201 Created` |
-| PUT | `/api/v1/productos/{id}` | Actualiza un producto. | `200 OK` |
-| DELETE | `/api/v1/productos/{id}` | Elimina un producto. | `204 No Content` |
+| Método HTTP | Endpoint | Descripción |
+|---|---|---|
+| GET | `/api/v1/productos` | Obtiene todos los productos. |
+| GET | `/api/v1/productos/{id}` | Obtiene un producto por su ID. |
+| GET | `/api/v1/productos/proveedor/{id}` | Obtiene los productos asociados a un proveedor. |
+| POST | `/api/v1/productos` | Registra un nuevo producto. |
+| PUT | `/api/v1/productos/{id}` | Actualiza un producto existente. |
+| DELETE | `/api/v1/productos/{id}` | Elimina un producto. |
 
-Ejemplo de cuerpo JSON para registrar un producto:
+Ejemplo de solicitud `POST /api/v1/productos`:
 
 ```json
 {
@@ -171,22 +118,144 @@ Ejemplo de cuerpo JSON para registrar un producto:
 }
 ```
 
-## Documentación OpenAPI / Swagger
+> Los ejemplos muestran la estructura de los cuerpos JSON esperados. Los identificadores y los datos deben corresponder a registros válidos en la base de datos.
 
-El proyecto incluye Springdoc OpenAPI. Con el servicio en ejecución, la interfaz de Swagger UI normalmente está disponible en:
+### 2.2. API externas
 
-`http://localhost:8090/swagger-ui/index.html`
+En el código de este repositorio no se identifican integraciones mediante solicitudes HTTP hacia APIs externas. El servicio expone su propia API REST y utiliza MySQL como sistema de almacenamiento.
 
-La especificación OpenAPI se puede consultar en:
+Swagger UI y OpenAPI se utilizan para documentar y probar los endpoints del propio servicio; no corresponden a una API externa de negocio.
 
-`http://localhost:8090/v3/api-docs`
+### 2.3. Documentación OpenAPI / Swagger
+
+Con el servicio iniciado, la documentación está disponible en:
+
+- **Swagger UI:** `http://localhost:8090/swagger-ui/index.html`
+- **Especificación OpenAPI:** `http://localhost:8090/v3/api-docs`
+
+Desde Swagger UI es posible revisar los endpoints y ejecutar solicitudes de prueba.
+
+## 3. Configuración y ejecución del proyecto
+
+### 3.1. Requisitos previos
+
+Antes de ejecutar el servicio, se necesita:
+
+- JDK 21.
+- MySQL Server.
+- Un IDE compatible con proyectos Java, como IntelliJ IDEA, Eclipse o Spring Tool Suite (opcional).
+- Maven Wrapper, incluido en el repositorio.
+- Conexión a Internet para descargar Maven y las dependencias durante la primera ejecución.
+- Postman o Swagger UI para probar los endpoints (opcional).
+
+### 3.2. Obtener el proyecto
+
+Clona el repositorio:
+
+```bash
+git clone https://github.com/USUARIO/REPOSITORIO.git
+```
+
+> Reemplaza la dirección anterior por la URL real del repositorio si es diferente.
+
+Abre el proyecto y ubica la carpeta `proveedores-service`. Esta carpeta contiene el archivo `pom.xml` y los scripts Maven Wrapper.
+
+### 3.3. Configurar la base de datos MySQL
+
+El servicio utiliza una base de datos llamada `bd_proveedores`.
+
+La configuración se encuentra en:
+
+`proveedores-service/src/main/resources/application.properties`
+
+Configuración actual:
+
+```properties
+spring.datasource.url=jdbc:mysql://localhost:3306/bd_proveedores?createDatabaseIfNotExist=true
+spring.datasource.username=root
+spring.datasource.password=
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+```
+
+Ajusta el usuario y la contraseña según la configuración de tu instalación de MySQL. Por ejemplo:
+
+```properties
+spring.datasource.username=tu_usuario
+spring.datasource.password=tu_contraseña
+```
+
+La opción `createDatabaseIfNotExist=true` permite crear la base de datos si todavía no existe, siempre que el usuario configurado tenga los permisos necesarios.
+
+### 3.4. Migraciones de base de datos con Flyway
+
+Flyway administra la estructura y los datos iniciales de la base de datos. Los archivos se encuentran en:
+
+`src/main/resources/db/migration/`
+
+| Archivo | Función |
+|---|---|
+| `V1__create_tables.sql` | Crea las tablas necesarias para el servicio. |
+| `V2__data_tables.sql` | Inserta datos iniciales. |
+
+La propiedad `spring.jpa.hibernate.ddl-auto=validate` indica que Hibernate valida la correspondencia entre las entidades y las tablas existentes, sin crear ni modificar automáticamente la estructura.
+
+Al iniciar la aplicación, Flyway ejecuta las migraciones pendientes.
+
+### 3.5. Ejecutar el microservicio
+
+1. Inicia el servidor MySQL.
+2. Verifica las credenciales en `application.properties`.
+3. Abre una terminal dentro de la carpeta `proveedores-service`.
+4. Ejecuta la aplicación con Maven Wrapper.
+
+**Windows:**
+
+```bash
+mvnw.cmd spring-boot:run
+```
+
+**Linux / macOS:**
+
+```bash
+./mvnw spring-boot:run
+```
+
+Cuando la aplicación se inicie correctamente, el servicio estará disponible en:
+
+`http://localhost:8090`
+
+### 3.6. Conexión desde la aplicación Android
+
+Si la aplicación Android consume este servicio, debes configurar la URL base de Retrofit según el entorno:
+
+- **Emulador estándar de Android Studio:** utiliza `http://10.0.2.2:8090/` para acceder al servidor que se ejecuta en el computador anfitrión.
+- **Dispositivo Android físico:** utiliza la dirección IP local del computador donde se ejecuta el servicio. Ambos dispositivos deben estar conectados a la misma red.
+- **Ejecución local en el computador:** utiliza `http://localhost:8090/`.
+
+La URL base debe coincidir con la configuración de Retrofit de la aplicación móvil y conservar las rutas `/api/v1/` correspondientes.
+
+## Tecnologías utilizadas
+
+| Tecnología | Uso |
+|---|---|
+| Java 21 | Lenguaje principal. |
+| Spring Boot 4.2.0 | Framework para desarrollar y ejecutar el servicio. |
+| Spring Web MVC | Implementación de los controladores REST. |
+| Spring Data JPA | Acceso y persistencia de datos. |
+| Hibernate | Implementación ORM y validación del esquema. |
+| MySQL | Base de datos relacional. |
+| Flyway | Control de versiones y ejecución de migraciones SQL. |
+| Jakarta Validation | Validación de los datos recibidos. |
+| Springdoc OpenAPI | Documentación de la API y Swagger UI. |
+| Spring Cloud Netflix Eureka Client | Dependencia incluida; el cliente está deshabilitado en la configuración actual. |
+| Maven | Gestión de dependencias y compilación. |
 
 ## Validaciones
 
-Los modelos utilizan validaciones de Jakarta Validation:
+Los modelos utilizan Jakarta Validation:
 
 - En `Proveedor`, `nombreComercial` y `estado` son obligatorios.
-- En `Proveedor`, `correo`, cuando se informa, debe tener formato de correo válido.
+- En `Proveedor`, el correo, cuando se informa, debe tener un formato válido.
 - En `Producto`, `img`, `nombre`, `categoria` e `idProveedor` son obligatorios.
 - En `Producto`, el precio no puede ser negativo.
 
@@ -200,12 +269,14 @@ El proyecto contiene una prueba de contexto de Spring Boot (`contextLoads`) en:
 
 Para ejecutar las pruebas:
 
-**Windows**
+**Windows:**
+
 ```bash
 mvnw.cmd test
 ```
 
-**Linux / macOS**
+**Linux / macOS:**
+
 ```bash
 ./mvnw test
 ```
@@ -243,15 +314,7 @@ proveedores-service/
 └── mvnw.cmd
 ```
 
-## Consideraciones
-
-- El puerto configurado para este servicio es `8090`.
-- El nombre de aplicación registrado en Spring es `proveedores-service`.
-- Eureka está deshabilitado actualmente mediante `eureka.client.enabled=false`.
-- Los controladores tienen configurado `@CrossOrigin(origins = "*")`.
-- El código actual no incorpora autenticación ni autorización en estos endpoints.
-- Los métodos de búsqueda y actualización pueden devolver `null` cuando el registro solicitado no existe; por ello, la respuesta para IDs inexistentes depende del manejo de esa situación en la aplicación.
-
 ---
 
-**MotorMania - API de Proveedores y Productos**
+**MotorMania – API de Proveedores y Productos**  
+**Integrantes:** Adrián López e Ignacia Vásquez
